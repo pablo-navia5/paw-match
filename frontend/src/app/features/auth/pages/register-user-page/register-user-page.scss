@@ -1,9 +1,13 @@
 .form-wrapper {
-  padding: var(--space-3xl) var(--space-xl);
+  padding: var(--space-lg);
   display: flex;
   justify-content: center;
   align-items: flex-start;
-  min-height: 100vh;
+  min-height: 100dvh;
+
+  @media (min-width: 768px) {
+    padding: var(--space-3xl) var(--space-xl);
+  }
 }
 
 .form-card {
@@ -13,47 +17,75 @@
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-card);
   border: 1px solid var(--color-border-light);
-  padding: var(--space-3xl);
+  padding: var(--space-xl);
+
+  @media (min-width: 480px) {
+    padding: var(--space-2xl);
+  }
+
+  @media (min-width: 768px) {
+    padding: var(--space-3xl);
+  }
 }
 
 .form-header {
-  margin-bottom: var(--space-2xl);
+  margin-bottom: var(--space-xl);
   text-align: center;
 
+  @media (min-width: 768px) {
+    margin-bottom: var(--space-2xl);
+  }
+
   h2 {
-    font-size: var(--text-2xl);
+    font-size: var(--text-xl);
     font-weight: 700;
     color: var(--color-text-main);
     margin-bottom: var(--space-xs);
+
+    @media (min-width: 768px) {
+      font-size: var(--text-2xl);
+    }
   }
 
   .text-muted {
     color: var(--color-text-muted);
     font-size: var(--text-sm);
+    line-height: 1.5;
   }
 }
 
 .section-title {
-  font-size: var(--text-lg);
+  font-size: var(--text-base);
   font-weight: 600;
   color: var(--color-primary-dark);
-  margin-bottom: var(--space-lg);
+  margin-bottom: var(--space-md);
+
+  @media (min-width: 768px) {
+    font-size: var(--text-lg);
+    margin-bottom: var(--space-lg);
+  }
 }
 
 .divider {
   border: none;
   border-top: 1px solid var(--color-border-light);
-  margin: var(--space-2xl) 0;
+  margin: var(--space-xl) 0;
+
+  @media (min-width: 768px) {
+    margin: var(--space-2xl) 0;
+  }
 }
 
 .form-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: var(--space-lg);
-  margin-bottom: var(--space-xl);
+  gap: var(--space-md);
+  margin-bottom: var(--space-lg);
 
   @media (min-width: 600px) {
     grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-lg);
+    margin-bottom: var(--space-xl);
   }
 }
 
@@ -61,6 +93,7 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-xs);
+  min-width: 0;
 
   label {
     font-size: var(--text-sm);
@@ -71,6 +104,7 @@
 
 .form-control {
   width: 100%;
+  min-height: 44px;
   padding: var(--space-md);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
@@ -95,15 +129,18 @@
 .checkbox-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: var(--space-md);
-  margin-bottom: var(--space-2xl);
+  gap: var(--space-sm);
+  margin-bottom: var(--space-xl);
   background-color: var(--color-bg-page);
-  padding: var(--space-lg);
+  padding: var(--space-md);
   border-radius: var(--radius-md);
   border: 1px dashed var(--color-border);
 
   @media (min-width: 600px) {
     grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-md);
+    padding: var(--space-lg);
+    margin-bottom: var(--space-2xl);
   }
 }
 
@@ -111,24 +148,33 @@
   display: flex;
   align-items: center;
   gap: var(--space-sm);
+  min-height: 36px;
+  padding: var(--space-xs) 0;
   cursor: pointer;
   font-size: var(--text-sm);
+  line-height: 1.4;
   color: var(--color-text-main);
   font-weight: 500;
 
   .custom-checkbox {
     width: 18px;
     height: 18px;
+    flex-shrink: 0;
     accent-color: var(--color-primary);
     cursor: pointer;
   }
 }
 
 .form-actions {
-  margin-top: var(--space-xl);
+  margin-top: var(--space-lg);
+
+  @media (min-width: 768px) {
+    margin-top: var(--space-xl);
+  }
 }
 
 .btn-primary {
+  min-height: 44px;
   background-color: var(--color-primary);
   color: white;
   border: 1px solid var(--color-primary);
@@ -142,6 +188,10 @@
     background-color: var(--color-primary-dark);
     transform: translateY(-1px);
     box-shadow: var(--shadow-md);
+  }
+
+  &:active:not(:disabled) {
+    transform: translateY(0);
   }
 
   &:disabled {
@@ -159,11 +209,17 @@
   display: inline-flex;
   align-items: center;
   gap: var(--space-xs);
+  min-height: 36px;
+  padding: var(--space-xs) 0;
   color: var(--color-text-muted);
   font-size: var(--text-sm);
   font-weight: 600;
-  margin-bottom: var(--space-xl);
+  margin-bottom: var(--space-lg);
   transition: color 0.2s ease;
+
+  @media (min-width: 768px) {
+    margin-bottom: var(--space-xl);
+  }
 
   &:hover {
     color: var(--color-primary);
