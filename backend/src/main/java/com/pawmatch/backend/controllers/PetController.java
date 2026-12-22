@@ -3,7 +3,6 @@ package com.pawmatch.backend.controllers;
 import com.pawmatch.backend.dtos.PetCreateDto;
 import com.pawmatch.backend.dtos.PetDto;
 import com.pawmatch.backend.facades.PetFacade;
-import jakarta.validation.Valid;
 import lombok.AllArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -39,9 +38,12 @@ public class PetController {
     }
 
     @GetMapping("/feed/{userId}")
-    public ResponseEntity<List<PetDto>> getUserFeed(@PathVariable Long userId) {
+    public ResponseEntity<List<PetDto>> getUserFeed(
+            @PathVariable Long userId,
+            @RequestParam(defaultValue = "10") int size,
+            @RequestParam(required = false) Long lastId) {
         try {
-            List<PetDto> feed = petFacade.getSwipeFeedForUser(userId);
+            List<PetDto> feed = petFacade.getSwipeFeedForUser(userId, lastId, size);
             return ResponseEntity.ok(feed);
         } catch (Exception e) {
             return ResponseEntity.internalServerError().build();

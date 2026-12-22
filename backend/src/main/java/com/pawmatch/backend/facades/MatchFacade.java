@@ -11,4 +11,6 @@ public interface MatchFacade {
     List<MatchDto> getAllMatchesByUserId(Long userId);
 
     void updateMatchStatus(Long matchId, String newStatus);
+
+    List<MatchDto> getAllMatchesByPetId(Long petId);
 }

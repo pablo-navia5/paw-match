@@ -15,6 +15,8 @@ public interface PetService {
 
     List<PetModel> findUnseenPetsForUser(Long userId);
 
+    List<PetModel> findSwipeFeedForUser(Long userId, String species, Integer minAge, Integer maxAge, int minScore, Long lastId, int size);
+
     Optional<PetModel> findById(Long id);
 
     void delete(final Long id);

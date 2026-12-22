@@ -8,6 +8,7 @@ import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Optional;
 
 @AllArgsConstructor
 @Service
@@ -33,5 +34,15 @@ public class MatchServiceImpl implements MatchService {
 
         match.setStatus(MatchStatus.valueOf(newStatus.toUpperCase()));
         matchDao.save(match);
+    }
+
+    @Override
+    public List<MatchModel> getAllMatchesByPetId(Long petId) {
+        return matchDao.findAllByPetId(petId);
+    }
+
+    @Override
+    public Optional<MatchModel> getById(Long matchId) {
+        return matchDao.findById(matchId);
     }
 }

@@ -2,34 +2,56 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  min-height: 100vh;
-  padding: var(--space-xl);
+  min-height: 100dvh;
+  padding: var(--space-lg);
+
+  @media (min-width: 768px) {
+    padding: var(--space-xl);
+  }
 }
 
 .auth-card {
   background-color: var(--color-bg-card);
   width: 100%;
   max-width: 400px;
+  margin: auto;
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-lg);
   border: 1px solid var(--color-border-light);
-  padding: var(--space-3xl);
+  padding: var(--space-xl);
+
+  @media (min-width: 480px) {
+    padding: var(--space-2xl);
+  }
+
+  @media (min-width: 768px) {
+    padding: var(--space-3xl);
+  }
 }
 
 .auth-header {
   text-align: center;
-  margin-bottom: var(--space-2xl);
+  margin-bottom: var(--space-xl);
+
+  @media (min-width: 768px) {
+    margin-bottom: var(--space-2xl);
+  }
 
   h2 {
-    font-size: var(--text-2xl);
+    font-size: var(--text-xl);
     font-weight: 700;
     color: var(--color-text-main);
     margin-bottom: var(--space-xs);
+
+    @media (min-width: 768px) {
+      font-size: var(--text-2xl);
+    }
   }
 
   .text-muted {
     color: var(--color-text-muted);
     font-size: var(--text-sm);
+    line-height: 1.5;
   }
 }
 
@@ -48,6 +70,7 @@
 
 .form-control {
   width: 100%;
+  min-height: 44px;
   padding: var(--space-md);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
@@ -70,6 +93,7 @@
 }
 
 .btn-primary {
+  min-height: 44px;
   background-color: var(--color-primary);
   color: white;
   border: 1px solid var(--color-primary);
@@ -83,6 +107,10 @@
     background-color: var(--color-primary-dark);
     transform: translateY(-1px);
     box-shadow: var(--shadow-md);
+  }
+
+  &:active:not(:disabled) {
+    transform: translateY(0);
   }
 
   &:disabled {
@@ -107,17 +135,24 @@
   text-align: center;
   font-weight: 600;
   font-size: var(--text-sm);
+  word-break: break-word;
 }
 
 .btn-back {
   display: inline-flex;
   align-items: center;
   gap: var(--space-xs);
+  min-height: 36px;
+  padding: var(--space-xs) 0;
   color: var(--color-text-muted);
   font-size: var(--text-sm);
   font-weight: 600;
-  margin-bottom: var(--space-xl);
+  margin-bottom: var(--space-lg);
   transition: color 0.2s ease;
+
+  @media (min-width: 768px) {
+    margin-bottom: var(--space-xl);
+  }
 
   &:hover {
     color: var(--color-primary);

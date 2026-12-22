@@ -1,7 +1,13 @@
+:host {
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
 .theme-toggle-btn {
   display: flex;
   align-items: center;
   justify-content: center;
+  flex-shrink: 0;
   width: 40px;
   height: 40px;
   border-radius: 50%;
@@ -11,16 +17,29 @@
   cursor: pointer;
   position: relative;
   overflow: hidden;
-  transition: background-color 0.3s ease, color 0.3s ease;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.3s ease, color 0.3s ease, transform 0.15s ease;
 
   &:hover {
     background-color: var(--color-bg-header-card);
+  }
+
+  &:active {
+    transform: scale(0.92);
+    background-color: var(--color-bg-header-card);
+  }
+
+  &:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary) 25%, transparent);
   }
 
   svg {
     position: absolute;
     width: 22px;
     height: 22px;
+    pointer-events: none;
     transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.5s ease;
   }
 
@@ -28,6 +47,7 @@
     opacity: 1;
     transform: translateY(0) rotate(0deg);
   }
+
   .moon-icon {
     opacity: 0;
     transform: translateY(-20px) rotate(-90deg);
@@ -38,9 +58,17 @@
       opacity: 0;
       transform: translateY(20px) rotate(90deg);
     }
+
     .moon-icon {
       opacity: 1;
       transform: translateY(0) rotate(0deg);
     }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-toggle-btn,
+  .theme-toggle-btn svg {
+    transition-duration: 0.01ms;
   }
 }

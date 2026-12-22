@@ -49,7 +49,7 @@
   </aside>
 
   <main class="discover-container">
-    @if (loadingService.isLoading()) {
+    @if (isFetchingFeed() && !currentPet) {
       <div class="status-view">
         <div class="spinner"></div>
         <h3>{{ 'USER.DASHBOARD.LOADING_PETS' | translate }}</h3>
