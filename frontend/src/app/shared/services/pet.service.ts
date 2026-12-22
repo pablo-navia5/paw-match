@@ -1,5 +1,5 @@
 import { inject, Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpParams } from '@angular/common/http';
 import { environment } from '../../../environments/environment';
 import { Observable } from 'rxjs';
 import { PetResponse } from '../models/pet.model';
@@ -24,8 +24,12 @@ export class PetService {
     return this.http.delete(`${this.apiUrl}/pet/${petId}`);
   }
 
-  getUserFeed(userId: number): Observable<PetResponse[]> {
-    return this.http.get<PetResponse[]>(`${this.apiUrl}/pet/feed/${userId}`);
+  getUserFeed(userId: number, size: number = 10, lastId?: number): Observable<PetResponse[]> {
+    let params = new HttpParams().set('size', size);
+    if (lastId !== undefined && lastId !== null) {
+      params = params.set('lastId', lastId);
+    }
+    return this.http.get<PetResponse[]>(`${this.apiUrl}/pet/feed/${userId}`, { params });
   }
 
   updatePet(petData: any) {

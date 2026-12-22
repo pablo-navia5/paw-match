@@ -6,6 +6,7 @@ import com.pawmatch.backend.models.PetModel;
 import com.pawmatch.backend.models.ShelterModel;
 import com.pawmatch.backend.services.PetService;
 import lombok.AllArgsConstructor;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -41,6 +42,11 @@ public class PetServiceImpl implements PetService {
     @Override
     public List<PetModel> findUnseenPetsForUser(Long userId) {
         return petDao.findUnseenPetsForUser(userId);
+    }
+
+    @Override
+    public List<PetModel> findSwipeFeedForUser(Long userId, String species, Integer minAge, Integer maxAge, int minScore, Long lastId, int size) {
+        return petDao.findSwipeFeedForUser(userId, species, minAge, maxAge, minScore, lastId, PageRequest.of(0, size));
     }
 
     @Override

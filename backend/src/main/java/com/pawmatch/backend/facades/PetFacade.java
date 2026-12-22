@@ -15,7 +15,7 @@ public interface PetFacade {
 
     List<PetDto> getUnseenPetsForUser(final Long userId);
 
-    List<PetDto> getSwipeFeedForUser(final Long userId);
+    List<PetDto> getSwipeFeedForUser(final Long userId, final Long lastId, final int size);
 
     void delete(final Long id);
 

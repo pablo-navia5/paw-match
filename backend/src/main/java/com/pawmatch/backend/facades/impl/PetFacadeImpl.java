@@ -60,33 +60,29 @@ public class PetFacadeImpl implements PetFacade {
     }
 
     @Override
-    public List<PetDto> getSwipeFeedForUser(final Long userId) {
+    public List<PetDto> getSwipeFeedForUser(final Long userId, final Long lastId, final int size) {
         UserModel user = userService.findById(userId)
                 .orElseThrow(() -> new RuntimeException("Usuario no encontrado"));
 
-        List<PetModel> unseenPets = petService.findUnseenPetsForUser(userId);
+        int safeSize = Math.clamp(size, 1, 50);
 
-        return unseenPets.stream()
-                .filter(pet -> fulfillsPreferences(pet, user))
+        String preferredSpecies = (user.getPreferredSpecies() == null ||
+                user.getPreferredSpecies().isBlank() ||
+                user.getPreferredSpecies().equalsIgnoreCase("Cualquiera"))
+                ? null
+                : user.getPreferredSpecies();
+
+        return petService.findSwipeFeedForUser(
+                        userId,
+                        preferredSpecies,
+                        user.getMinAgePreference(),
+                        user.getMaxAgePreference(),
+                        MIN_REQUIRED_ATTRIBUTES,
+                        lastId,
+                        safeSize
+                ).stream()
                 .map(toDtoConverter::convert)
                 .toList();
-    }
-
-    private boolean fulfillsPreferences(PetModel pet, UserModel user) {
-        int score = 0;
-
-        if (user.getPreferredSpecies() == null ||
-                user.getPreferredSpecies().equalsIgnoreCase("Cualquiera") ||
-                user.getPreferredSpecies().equalsIgnoreCase(pet.getSpecies())) {
-            score++;
-        }
-        if (user.getMinAgePreference() == null || pet.getAge() >= user.getMinAgePreference()) {
-            score++;
-        }
-        if (user.getMaxAgePreference() == null || pet.getAge() <= user.getMaxAgePreference()) {
-            score++;
-        }
-        return score >= MIN_REQUIRED_ATTRIBUTES;
     }
 
     @Override
