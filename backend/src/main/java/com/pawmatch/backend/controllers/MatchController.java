@@ -25,6 +25,11 @@ public class MatchController {
         return ResponseEntity.ok(matchFacade.getAllMatchesByUserId(userId));
     }
 
+    @GetMapping("/pet/{petId}")
+    public ResponseEntity<List<MatchDto>> getAllMatchesByPetId(@PathVariable Long petId) {
+        return ResponseEntity.ok(matchFacade.getAllMatchesByPetId(petId));
+    }
+
     @PatchMapping("/{id}/status")
     public ResponseEntity<Void> updateStatus(@PathVariable Long id, @RequestParam String status) {
         matchFacade.updateMatchStatus(id, status);

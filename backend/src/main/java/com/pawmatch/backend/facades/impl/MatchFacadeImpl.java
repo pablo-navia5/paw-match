@@ -53,6 +53,13 @@ public class MatchFacadeImpl implements MatchFacade {
         return getMatchDtos(matches);
     }
 
+    @Override
+    public List<MatchDto> getAllMatchesByPetId(Long petId) {
+        List<MatchModel> matches = matchService.getAllMatchesByPetId(petId);
+
+        return getMatchDtos(matches);
+    }
+
     @NonNull
     private List<MatchDto> getMatchDtos(List<MatchModel> matches) {
         return matches.stream().map(match -> {
@@ -84,5 +91,23 @@ public class MatchFacadeImpl implements MatchFacade {
     @Override
     public void updateMatchStatus(Long matchId, String newStatus) {
         matchService.updateMatchStatus(matchId, newStatus);
+
+        if (newStatus.equalsIgnoreCase("approved")) {
+            MatchModel matchUptaded = matchService.getById(matchId).orElse(null);
+
+            if (matchUptaded != null) {
+                PetModel petToUpdate = petService.findById(matchUptaded.getPetId()).orElse(null);
+                if (petToUpdate != null) {
+                    petToUpdate.setStatus("ADOPTED");
+                    petService.update(petToUpdate);
+                }
+            }
+
+            List<MatchModel> otherPetModels = matchService.getAllMatchesByPetId(matchId);
+            for (MatchModel match : otherPetModels) {
+                if (match.getId().equals(matchId)) continue;
+                matchService.updateMatchStatus(match.getId(), "REJECTED");
+            }
+        }
     }
 }
